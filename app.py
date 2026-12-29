@@ -1,6 +1,7 @@
 import os
 import shutil
-from mutagen.easyid3 import EasyID3
+from mutagen.mp3 import EasyMP3 as MP3
+from mutagen.easymp4 import EasyMP4 as MP4
 
 def validate_ipod_structure(base_path):
     # Ensure the base path contains 'iPod_Control' and 'Music' folders
@@ -28,18 +29,28 @@ def process_files(music_folder, output_folder):
     # Walk through all 'FXX' folders in 'Music'
     for root, dirs, files in os.walk(music_folder):
         for file in files:
-            if file.lower().endswith('.mp3'):  # Only process MP3 files
+            extension = file.lower()[-3:]
+            if extension in ["mp3", "m4a"]:
                 source_path = os.path.join(root, file)  # Get full path of the file
-
                 try:
                     # Extract metadata from the MP3 file
-                    audio = EasyID3(source_path)
-                    artist = audio.get('artist', ["Unknown Artist"])[0]
-                    album = audio.get('album', [""])[0]
-                    title = audio.get('title', ["Unknown Title"])[0]
+                    audiotags = None
+                    if extension == "mp3":
+                        audio = MP3(source_path)
+                        audiotags = audio
+                    elif extension == "m4a":
+                        audio = MP4(source_path)
+                        audiotags = audio.tags
+                    else:
+                        continue
+                    if not audiotags:
+                        continue
+                    artist = audiotags.get('artist', ["Unknown Artist"])[0]
+                    album = audiotags.get('album', [""])[0]
+                    title = audiotags.get('title', ["Unknown Title"])[0]
 
                     # Create a new file name based on metadata
-                    new_file_name = f"({artist})_{title}.mp3"
+                    new_file_name = f"({artist})_{title}.{extension}"
 
                     # Determine the destination folder path
                     if album:
@@ -78,7 +89,7 @@ if __name__ == "__main__":
         # Validate the iPod folder structure
         music_folder = validate_ipod_structure(base_path)
 
-        # Process and extract MP3 files
+        # Process and extract MP3/MP4 files
         process_files(music_folder, output_folder)
 
         print("Extraction complete.")
