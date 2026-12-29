@@ -1,21 +1,25 @@
 # iPod MP3 Extractor
 
-This script extracts MP3 files from an iPod Classic, renames them based on metadata (Artist, Title), and organizes them into a structured folder hierarchy.
+This script extracts MP3 and MP4/M4A files from an iPod Classic, renames them based on metadata (Artist, Album, Title), and organizes them into a structured folder hierarchy.
 
 ## Features
 - Validates the iPod folder structure before processing.
-- Extracts metadata (Artist, Album, Title) from MP3 files.
-- Renames files to a user-friendly format: `({Artist})_{Title}.mp3`.
+- Extracts metadata (Artist, Album, Title) from audio files.
+- Renames files to a user-friendly format: `({Artist})_{Title}.{Extension}`.
 - Organizes files into a folder hierarchy:
   - `{Artist}/{Album}/{new_file_name}`
   - If the Album metadata is missing: `{Artist}/{new_file_name}`.
 - Avoids overwriting files by appending a counter to duplicate file names.
+- Optionally 
+  - Run from any folder using the `--basepath` parameter
+  - Output to any subfolder using the `--outfolder` parameter
+  - Run on any folder structure using the `--noipod` parameter
 
 ---
 
 ## Requirements
 - Python 3.11 or later.
-- `mutagen` library for MP3 metadata extraction.
+- `mutagen` library for MP3 and MP4/M4A metadata extraction.
 - (Optional) [Miniconda](https://docs.conda.io/en/latest/miniconda.html) for managing Python environments.
 
 ---
@@ -56,11 +60,29 @@ iPod_Control/
         ...
 ```
 
+The `--basepath` cli parameter allows the script to be run from any folder.
+
+The `--noipod` cli parameter will process source audio files in any folder structure.
+
 ### Running the Script
 1. Place the script (`ipod_mp3_extractor.py`) in the same directory as `iPod_Control/`.
 2. Run the script with:
    ```bash
    python ipod_mp3_extractor.py
+   ```
+
+#### Optional Parameters
+* Run the script on ipod folders from anywhere with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --basepath {IPOD_CONTROL_FOLDER}
+   ```
+* Run the script on any audio folders from anywhere with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --noipod --basepath {SOURCE_AUDIO_FOLDER}
+   ```
+* Put the audio output into any subfolder of the base path with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --outfolder {SUB_FOLDER}
    ```
 
 ### Output
@@ -77,6 +99,8 @@ Extracted_Music/
     Artist/
         (Artist)_{Title}.mp3
 ```
+
+The `--outfolder` cli parameter allows the output to go to any subfolder of the basepath.
 
 ---
 
