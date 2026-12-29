@@ -71,6 +71,20 @@ The `--noipod` cli parameter will process source audio files in any folder struc
    python ipod_mp3_extractor.py
    ```
 
+#### Optional Parameters
+* Run the script on ipod folders from anywhere with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --basepath {IPOD_CONTROL_FOLDER}
+   ```
+* Run the script on any audio folders from anywhere with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --noipod --basepath {SOURCE_AUDIO_FOLDER}
+   ```
+* Put the audio output into any subfolder of the base path with:
+   ```bash
+   python {CODE_FOLDER}/ipod_mp3_extractor.py --outfolder {SUB_FOLDER}
+   ```
+
 ### Output
 The script will copy and rename MP3 files into a new folder named `Extracted_Music`:
 ```
