@@ -34,7 +34,7 @@ def process_files(music_folder, output_folder):
             if extension in ["mp3", "m4a"]:
                 source_path = os.path.join(root, file)  # Get full path of the file
                 try:
-                    # Extract metadata from the MP3 file
+                    # Extract metadata from the audio file
                     audiotags = None
                     if extension == "mp3":
                         audio = MP3(source_path)
@@ -96,7 +96,7 @@ if __name__ == "__main__":
         # Validate the iPod folder structure
         music_folder = validate_ipod_structure(base_path) if not args.noipod else base_path
 
-        # Process and extract MP3/MP4 files
+        # Process and extract audio files
         process_files(music_folder, output_folder)
 
         print("Extraction complete.")
