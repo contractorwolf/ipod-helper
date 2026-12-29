@@ -1,3 +1,4 @@
+import argparse
 import os
 import shutil
 from mutagen.mp3 import EasyMP3 as MP3
@@ -79,15 +80,21 @@ def process_files(music_folder, output_folder):
                     print(f"Error processing file {file}: {e}")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Extract ipod munged files to music-based file names")
+    parser.add_argument("-n", "--noipod", action="store_true", help="Don't check basepath for ipod folder structure.")
+    parser.add_argument("-b", "--basepath", type=str, help="Path to the music.")
+    parser.add_argument("-o", "--outfolder", type=str, help="Extract to output subfolder of basepath.")
+    args = parser.parse_args()
+
     # Define the base path where the script is run
-    base_path = os.getcwd()
+    base_path = args.basepath or os.getcwd()
 
     # Define the output folder for extracted files
-    output_folder = os.path.join(base_path, "Extracted_Music")
+    output_folder = os.path.join(base_path, args.outfolder or "Extracted_Music")
 
     try:
         # Validate the iPod folder structure
-        music_folder = validate_ipod_structure(base_path)
+        music_folder = validate_ipod_structure(base_path) if not args.noipod else base_path
 
         # Process and extract MP3/MP4 files
         process_files(music_folder, output_folder)
